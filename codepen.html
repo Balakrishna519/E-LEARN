@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online HTML/CSS/JS Compiler</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link rel="stylesheet" href="styles.css">
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f4f9;
+  margin:0;
+  padding:20px;
+}
+
+/* Header */
+h2{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+/* Editor layout */
+.editor{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap:15px;
+  margin-bottom:15px;
+}
+
+/* Textareas */
+textarea{
+  width:100%;
+  height:250px;
+  background:black;
+  color:white;
+  padding:10px;
+  border-radius:6px;
+  font-family:monospace;
+  resize:vertical;
+}
+
+/* Button */
+button{
+  display:block;
+  margin:10px auto;
+  background:#28a745;
+  color:white;
+  border:none;
+  padding:10px 25px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+button:hover{
+  background:#218838;
+}
+
+/* Output */
+iframe{
+  width:100%;
+  height:300px;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+
+/* Mobile adjustments */
+@media(max-width:600px){
+  textarea{ height:200px; }
+  iframe{ height:250px; }
+}
+</style>
+
+</head>
+<body><br><br>
+    <div class="margin">
+        <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fa-brands fa-html5"></i>&nbsp;&nbsp;HTML Compiler&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fa-brands fa-css3-alt"></i>&nbsp;&nbsp;CSS Compiler&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fa-brands fa-square-js"></i>&nbsp;&nbsp;JS Compiler</h2>
+        
+        <div class="editor">
+            <textarea id="htmlCode" placeholder="Write your HTML code here..."></textarea>
+            <textarea id="cssCode" placeholder="Write your CSS code here..."></textarea>
+            <textarea id="jsCode" placeholder="Write your JavaScript code here..."></textarea>
+        </div><br>
+        <button id="runButton"><i class="fa-solid fa-circle-play"></i>&nbsp;&nbsp;Run Code</button>
+        <iframe id="output"></iframe>
+    </div>
+    
+    <script src="abhi.js"></script>
+
+    <div id="motivationModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6);">
+  <div style="width:320px; margin:150px auto; background:#111; color:white; padding:20px; text-align:center;">
+    <p id="motivationText"></p>
+    <button onclick="closeMotivation()">Got it</button>
+    <button onclick="disableMotivation()">Don't show again</button>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+
+</body>
+</html>

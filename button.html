@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorful Buttons</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(45deg, orange);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.container {
+    text-align: center;
+}
+
+.button{
+    padding: 15px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.3s;
+}
+
+.button:hover {
+    transform: scale(1.1);
+}
+
+.pdf-button {
+    background: #ff4757;
+    box-shadow: 0 4px #c0392b;
+}
+
+.pdf-button:active {
+    background: #c0392b;
+    box-shadow: 0 2px #c0392b;
+    transform: translateY(4px);
+}
+
+.link-button {
+    background: #1e90ff;
+    box-shadow: 0 4px #1c6ea4;
+}
+
+.link-button:active {
+    background: #1c6ea4;
+    box-shadow: 0 2px #1c6ea4;
+    transform: translateY(4px);
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="button pdf-button"><a href="linkpdf.html">PDF</a></button>
+        <button class="button link-button"><a href="linkpdf.html">Link</a></button>
+    </div>
+</body>
+</html>

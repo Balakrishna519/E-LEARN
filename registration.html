@@ -1,0 +1,97 @@
+<html>
+<head>
+
+    <title>Registration Form</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <style>
+
+*{
+    margin: 0px;
+    padding: 0px;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color:  whitesmoke;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    margin: 0;
+    
+}
+/*.logo img {
+    width: 100px;
+    margin-bottom: 20px;
+    margin-left: 100px;
+}*/
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: darkviolet;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+</style>
+</head>
+<body>
+    <div class="container">
+      
+        <h2>Register</h2>
+              <form id="registrationForm" action="registration.php"   method="post">
+            <label for="email"><i class="fa-solid fa-envelope">&nbsp;&nbsp;</i>email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="username"><i class="fa-solid fa-user"></i>&nbsp;&nbsp;Username:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="phone"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}">
+
+            <label for="password"><i class="fa-solid fa-lock"></i>&nbsp;&nbsp;Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+ <!-- <script>
+    window.location.replace("login.html");
+</script>-->
+</body>
+</html>

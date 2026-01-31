@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Languages</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial;}
+body{background:#0f2027;color:white}
+
+/* GLASS NAVBAR */
+.glass-nav{
+  position:sticky;
+  top:0;
+  z-index:999;
+  background:rgba(15,32,39,0.85);
+  backdrop-filter:blur(14px);
+  box-shadow:0 8px 30px rgba(0,0,0,0.6);
+}
+
+.nav-container{
+  width:90%;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  letter-spacing:2px;
+  color:#00f2fe;
+  animation:pulse 3s infinite alternate;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+
+/* NAV LINKS */
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:20px;
+  z-index:1100;
+}
+
+.nav-links li a{
+  color:#e0e0e0;
+  text-decoration:none;
+  font-weight:500;
+  position:relative;
+  padding:6px 0;
+}
+
+.nav-links li a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-4px;
+  width:0;
+  height:2px;
+  background:#00f2fe;
+  transition:.3s;
+}
+
+.nav-links li a:hover::after{
+  width:100%;
+}
+
+/* CODEPEN BUTTON */
+.codepen-btn{
+  padding:10px 16px;
+  color:#e0e0e0;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.codepen-btn:hover{
+  transform:translateY(-3px) scale(1.08);
+}
+
+/* TOGGLE */
+.menu-toggle{
+  display:none;
+  font-size:26px;
+  color:#ffcc70;
+  cursor:pointer;
+}
+
+/* OVERLAY */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  z-index:998;
+}
+
+.overlay.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* MOBILE RIGHT DRAWER */
+@media(max-width:900px){
+  .menu-toggle{display:block}
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    height:100vh;
+    width:260px;
+    background:rgba(15,32,39,0.95);
+    flex-direction:column;
+    padding-top:90px;
+    gap:30px;
+    transition:0.45s cubic-bezier(.4,0,.2,1);
+    box-shadow:-10px 0 30px rgba(0,0,0,0.7);
+    z-index:1100;
+  }
+
+  .nav-links.show{
+    right:0;
+  }
+
+  .nav-links li{
+    padding-left:30px;
+  }
+
+  .nav-links li a{
+    font-size:18px;
+  }
+
+  .nav-links i{
+    color:#00f2fe;
+    margin-right:8px;
+  }
+}
+
+/* GRID */
+.container{max-width:1200px;margin:40px auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+
+.card{
+  background:linear-gradient(145deg,#1f4037,#203a43);
+  border-radius:16px;
+  padding:25px 15px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.5);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 40px rgba(0,0,0,.8);
+}
+
+/* LOGO LINK */
+.card a{
+  text-decoration:none;
+  color:inherit;
+  display:block;
+}
+
+.card i{
+  font-size:42px;
+  color:#ffcc70;
+  margin-bottom:10px;
+}
+
+.card h3{
+  color:#00f2fe;
+  font-size:18px;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+  color:#fff;
+  font-weight:600;
+  letter-spacing:0.5px;
+}
+
+.login-btn:hover{
+  transform:translateY(-3px) scale(1.08);
+}
+
+/* MOTIVATION POPUP */
+.motivation-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:1200;
+}
+
+.motivation-box{
+  width:380px;
+  padding:35px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.15);
+  text-align:center;
+  animation:pop .4s ease;
+}
+
+.motivation-box h2{
+  margin-bottom:15px;
+}
+
+.motivation-box p{
+  font-size:16px;
+  line-height:1.5;
+  color:rgba(255,255,255,0.9);
+}
+
+.motivation-actions{
+  margin-top:25px;
+  display:flex;
+  gap:10px;
+}
+
+.motivation-actions button{
+  flex:1;
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  background:rgba(255,255,255,0.15);
+  color:white;
+  cursor:pointer;
+}
+
+.motivation-actions button:hover{
+  background:rgba(255,255,255,0.25);
+}
+
+@keyframes pop{
+  from{transform:scale(.8); opacity:0}
+  to{transform:scale(1); opacity:1}
+}
+
+/* FOOTER */
+footer{background:#111;text-align:center;padding:15px;color:#aaa}
+</style>
+</head>
+
+<body>
+
+<div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+<header class="glass-nav">
+  <nav class="nav-container">
+    <div class="logo">
+      <i class="fa-solid fa-code"></i> E-CODE
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <ul id="menu" class="nav-links">
+      <li><a href="#"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="#"><i class="fa-solid fa-layer-group"></i> Languages</a></li>
+      <li><a href="#"><i class="fa-solid fa-book"></i> Courses</a></li>
+      <li><a href="#"><i class="fa-solid fa-phone"></i> Contact</a></li>
+
+      <li>
+        <a href="home.html" class="login-btn">
+          <i class="fa-solid fa-user"></i> Login
+        </a>
+      </li>
+
+      <li>
+        <a href="codepen.html" class="codepen-btn">
+          <i class="fa-brands fa-codepen"></i> CodePen
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="grid">
+
+    <div class="card"><a href="https://www.w3schools.com/c/" target="_blank"><i class="fa-solid fa-c"></i><h3>C</h3></a></div>
+    <div class="card"><a href="https://www.w3schools.com/cpp/" target="_blank"><i class="fa-solid fa-code"></i><h3>C++</h3></a></div>
+    <div class="card"><a href="https://learn.microsoft.com/en-us/dotnet/csharp/" target="_blank"><i class="fa-solid fa-code"></i><h3>C#</h3></a></div>
+    <div class="card"><a href="https://www.w3schools.com/java/" target="_blank"><i class="fa-brands fa-java"></i><h3>Java</h3></a></div>
+    <div class="card"><a href="https://www.w3schools.com/python/" target="_blank"><i class="fa-brands fa-python"></i><h3>Python</h3></a></div>
+    <div class="card"><a href="https://www.w3schools.com/js/" target="_blank"><i class="fa-brands fa-js"></i><h3>JavaScript</h3></a></div>
+    <div class="card"><a href="https://www.typescriptlang.org/docs/" target="_blank"><i class="fa-brands fa-js"></i><h3>TypeScript</h3></a></div>
+    <div class="card"><a href="https://go.dev/doc/" target="_blank"><i class="fa-solid fa-bolt"></i><h3>Go</h3></a></div>
+    <div class="card"><a href="https://www.rust-lang.org/learn" target="_blank"><i class="fa-solid fa-gears"></i><h3>Rust</h3></a></div>
+    <div class="card"><a href="https://kotlinlang.org/docs/home.html" target="_blank"><i class="fa-brands fa-android"></i><h3>Kotlin</h3></a></div>
+    <div class="card"><a href="https://developer.apple.com/swift/" target="_blank"><i class="fa-brands fa-apple"></i><h3>Swift</h3></a></div>
+    <div class="card"><a href="https://www.php.net/manual/en/" target="_blank"><i class="fa-brands fa-php"></i><h3>PHP</h3></a></div>
+    <div class="card"><a href="https://www.ruby-lang.org/en/documentation/" target="_blank"><i class="fa-solid fa-gem"></i><h3>Ruby</h3></a></div>
+    <div class="card"><a href="https://www.r-project.org/" target="_blank"><i class="fa-solid fa-chart-line"></i><h3>R</h3></a></div>
+    <div class="card"><a href="https://www.mathworks.com/learn/tutorials/matlab.html" target="_blank"><i class="fa-solid fa-calculator"></i><h3>MATLAB</h3></a></div>
+    <div class="card"><a href="https://dart.dev/guides" target="_blank"><i class="fa-solid fa-d"></i><h3>Dart</h3></a></div>
+    <div class="card"><a href="https://www.scala-lang.org/learn.html" target="_blank"><i class="fa-solid fa-layer-group"></i><h3>Scala</h3></a></div>
+    <div class="card"><a href="https://www.perl.org/docs.html" target="_blank"><i class="fa-solid fa-terminal"></i><h3>Perl</h3></a></div>
+    <div class="card"><a href="https://www.lua.org/docs.html" target="_blank"><i class="fa-solid fa-moon"></i><h3>Lua</h3></a></div>
+    <div class="card"><a href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank"><i class="fa-solid fa-terminal"></i><h3>Bash</h3></a></div>
+    <div class="card"><a href="https://www.tutorialspoint.com/assembly_programming/index.htm" target="_blank"><i class="fa-solid fa-microchip"></i><h3>Assembly</h3></a></div>
+    <div class="card"><a href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html" target="_blank"><i class="fa-brands fa-apple"></i><h3>Objective-C</h3></a></div>
+    <div class="card"><a href="https://groovy-lang.org/documentation.html" target="_blank"><i class="fa-solid fa-gears"></i><h3>Groovy</h3></a></div>
+    <div class="card"><a href="https://www.haskell.org/documentation/" target="_blank"><i class="fa-solid fa-code"></i><h3>Haskell</h3></a></div>
+    <div class="card"><a href="https://julialang.org/learning/" target="_blank"><i class="fa-solid fa-chart-pie"></i><h3>Julia</h3></a></div>
+    <div class="card"><a href="https://fortran-lang.org/learn/" target="_blank"><i class="fa-solid fa-microchip"></i><h3>Fortran</h3></a></div>
+    <div class="card"><a href="https://www.tutorialspoint.com/cobol/index.htm" target="_blank"><i class="fa-solid fa-c"></i><h3>COBOL</h3></a></div>
+    <div class="card"><a href="https://scratch.mit.edu/" target="_blank"><i class="fa-solid fa-gamepad"></i><h3>Scratch</h3></a></div>
+    <div class="card"><a href="https://www.swi-prolog.org/" target="_blank"><i class="fa-solid fa-brain"></i><h3>Prolog</h3></a></div>
+    <div class="card"><a href="https://elixir-lang.org/learning.html" target="_blank"><i class="fa-solid fa-fire"></i><h3>Elixir</h3></a></div>
+
+  </div>
+</div>
+
+<footer>
+  &copy; 2024 E-CODE | Click any logo to learn
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("show");
+  document.getElementById("overlay").classList.toggle("show");
+}
+
+function closeMenu(){
+  document.getElementById("menu").classList.remove("show");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") closeMenu();
+});
+
+document.addEventListener("DOMContentLoaded", function(){
+
+  const motivationText = document.getElementById("motivationText");
+  const motivationModal = document.getElementById("motivationModal");
+
+  const messages = [
+    "Learning to code today can secure your future tomorrow.",
+    "Every developer you admire once started from zero.",
+    "One hour of learning today saves years of struggle later.",
+    "Your future salary depends on the skills you build now.",
+    "Consistency beats talent. Start small, stay daily.",
+    "The world runs on software. Be the one who builds it."
+  ];
+
+  let msgIndex = 0;
+  let showCount = 0;
+
+  function showMotivation(){
+    if(localStorage.getItem("motivationDisabled")) return;
+    if(showCount >= 3) return;
+
+    motivationText.innerText = messages[msgIndex];
+    msgIndex = (msgIndex + 1) % messages.length;
+    motivationModal.style.display = "flex";
+    showCount++;
+  }
+
+  window.closeMotivation = function(){
+    motivationModal.style.display = "none";
+  }
+
+  window.disableMotivation = function(){
+    localStorage.setItem("motivationDisabled", true);
+    motivationModal.style.display = "none";
+  }
+
+  setTimeout(showMotivation, 8000);
+  setInterval(showMotivation, 10000);
+
+});
+
+
+// ========== LOGIN STATE (FRONTEND ONLY) ==========
+function isLoggedIn(){
+  return localStorage.getItem("isLoggedIn") === "true";
+}
+
+// ========== SHOW POPUP ON USER ACTION ==========
+document.querySelectorAll(".card a").forEach(link => {
+  link.addEventListener("click", function(e){
+    if(!isLoggedIn()){
+      e.preventDefault(); // block navigation
+      document.getElementById("loginReminder").style.display = "flex";
+    }
+  });
+});
+
+// ========== POPUP CONTROLS ==========
+function closeLoginReminder(){
+  document.getElementById("loginReminder").style.display = "none";
+}
+
+function goToLogin(){
+  window.location.href = "home.html"; // your login page
+}
+
+
+</script>
+<!-- MOTIVATION POPUP -->
+<div class="motivation-modal" id="motivationModal">
+  <div class="motivation-box">
+    <h2>🚀 Future You Is Calling</h2>
+    <p id="motivationText"></p>
+
+    <div class="motivation-actions">
+      <button onclick="closeMotivation()">Got it</button>
+      <button onclick="disableMotivation()">Don't show again</button>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="motivation-modal" id="loginReminder">
+  <div class="motivation-box">
+    <h2>🔐 Login Required</h2>
+    <p>Login to track your progress and save progress.</p>
+
+    <div class="motivation-actions">
+      <button onclick="goToLogin()">Login Now</button>
+      <button onclick="closeLoginReminder()">Later</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

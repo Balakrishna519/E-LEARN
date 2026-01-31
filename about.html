@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - CodeLearn</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  min-height:100vh;
+  color:#fff;
+}
+
+/* HEADER */
+header{
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  padding:20px;
+  text-align:center;
+  box-shadow:0 4px 15px rgba(0,0,0,0.4);
+}
+
+header h2{
+  letter-spacing:2px;
+  font-size:28px;
+}
+
+nav ul{
+  list-style:none;
+  margin-top:10px;
+}
+
+nav ul li{
+  display:inline-block;
+  margin:0 15px;
+}
+
+nav ul li a{
+  color:white;
+  text-decoration:none;
+  padding:8px 15px;
+  border-radius:20px;
+  transition:0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+  background:#00f2fe;
+  color:#000;
+}
+
+/* CARD */
+.about-section{
+  max-width:900px;
+  margin:60px auto;
+  padding:40px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  animation: fadeUp 1s ease;
+}
+
+.about-section h1{
+  font-size:40px;
+  margin-bottom:20px;
+  color:#00f2fe;
+}
+
+.about-section h2{
+  margin-top:25px;
+  color:#ffcc70;
+}
+
+.about-section p{
+  line-height:1.8;
+  margin-top:10px;
+  color:#e0e0e0;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:15px;
+  background:#111;
+  color:#aaa;
+  position:fixed;
+  bottom:0;
+  width:100%;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .about-section{
+    margin:30px 15px;
+    padding:25px;
+  }
+  header h2{
+    font-size:22px;
+  }
+  nav ul li{
+    display:block;
+    margin:10px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>CodeLearn</h2>
+  <nav>
+    <ul>
+      <li><a href="#" class="active">About</a></li>
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="about-section">
+  <h1>About CodeLearn</h1>
+  <p>
+    Welcome to CodeLearn, your number one source for learning how to code.
+    We're dedicated to providing you the very best of coding tutorials,
+    with an emphasis on practical projects, clear explanations,
+    and community support.
+  </p>
+
+  <h2>Our Mission</h2>
+  <p>
+    Our mission is to make coding accessible to everyone.
+    Whether you're a beginner or looking to advance your skills,
+    we offer resources to help you succeed in the world of programming.
+  </p>
+
+  <h2>Our Team</h2>
+  <p>
+    We are a team of passionate educators, developers, and designers
+    who believe in the power of technology and education.
+  </p>
+
+  <h2>Contact Us</h2>
+  <p>
+    If you have any questions or comments, please don't hesitate to contact us.
+  </p>
+</section>
+
+<footer>
+  © 2026 CodeLearn. All rights reserved.
+</footer>
+
+</body>
+</html>
